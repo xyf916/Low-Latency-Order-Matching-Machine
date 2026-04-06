@@ -1,0 +1,191 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #0f1117;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.dot {
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.dot.live {
+  background: #16a34a22;
+  color: #4ade80;
+  border: 1px solid #16a34a;
+}
+
+.dot.offline {
+  background: #71717a22;
+  color: #a1a1aa;
+  border: 1px solid #52525b;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+
+.panel {
+  background: #1a1d27;
+  border: 1px solid #2d3148;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.panel h2 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  margin-bottom: 16px;
+}
+
+.side-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.side-toggle button {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #2d3148;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: transparent;
+  color: #94a3b8;
+  transition: all 0.15s;
+}
+
+.side-toggle button.buy.active {
+  background: #166534;
+  border-color: #16a34a;
+  color: #4ade80;
+}
+
+.side-toggle button.sell.active {
+  background: #7f1d1d;
+  border-color: #dc2626;
+  color: #f87171;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-row input {
+  background: #0f1117;
+  border: 1px solid #2d3148;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+.form-row input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.submit-buy, .submit-sell {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.submit-buy { background: #16a34a; color: white; }
+.submit-sell { background: #dc2626; color: white; }
+.submit-buy:hover, .submit-sell:hover { opacity: 0.85; }
+
+.result-msg {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.book-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.book-table th {
+  text-align: left;
+  color: #64748b;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-bottom: 1px solid #2d3148;
+}
+
+.book-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #1e2235;
+}
+
+.bid-row td:first-child { color: #4ade80; font-weight: 600; }
+.ask-row td:first-child { color: #f87171; font-weight: 600; }
+
+.spread-row td {
+  text-align: center;
+  color: #64748b;
+  font-size: 0.75rem;
+  padding: 8px;
+  background: #0f1117;
+}
+
+.order-id {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.empty {
+  color: #64748b;
+  font-size: 0.875rem;
+  padding: 8px 0;
+}
+
+main > .panel:nth-child(3) {
+  grid-column: 1 / -1;
+}
